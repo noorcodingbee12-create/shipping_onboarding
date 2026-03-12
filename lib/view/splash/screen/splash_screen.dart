@@ -45,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
       backgroundColor: ColorsManager.primary,
       body: Center(
         child: Row(
-      ش    mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               Utils.appName,
