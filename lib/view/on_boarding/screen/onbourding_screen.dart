@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../controller/onboarding_page_controller.dart';
+import '../../../controller/onbourding_controller.dart';
 import '../../../core/res/const_value_manager.dart';
-import '../../../core/res/font_size_manager.dart';
-import '../../../core/res/height.dart';
-import '../../../core/res/padding_manager.dart';
+import '../../../core/res/font_size_managers.dart';
+import '../../../core/res/height_manager.dart';
+import '../../../core/res/padding_managers.dart';
 
 class OnbourdingScreen extends StatefulWidget {
   const OnbourdingScreen({super.key});
@@ -13,12 +13,12 @@ class OnbourdingScreen extends StatefulWidget {
 }
 
 class _OnbourdingScreenState extends State<OnbourdingScreen> {
-  late OnboardingController _controller;
+  late OnbourdingController _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = OnboardingController(context: context);
+    _controller = OnbourdingController(context: context);
     _controller.initStream();
   }
 
