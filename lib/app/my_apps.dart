@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../core/res/routes_manager.dart';
+import '../view/splash/screen/splash_screen.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MyApps extends StatelessWidget {
+  const MyApps({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,8 @@ class MyApp extends StatelessWidget {
       // Use builder only if you need to use library outside ScreenUtilInit context
       builder: (_, child) {
         return MaterialApp(
-          onGenerateRoute: RoutesManager.onGenerateRoute,
+          home:  SplashScreen(),
+          onGenerateRoute: RouteManager.onGenerateRoute,
           debugShowCheckedModeBanner: false,
         );
       },

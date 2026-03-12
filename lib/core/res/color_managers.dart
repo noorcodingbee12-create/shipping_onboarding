@@ -8,4 +8,5 @@ class ColorsManager {
   static const Color lightPrimaryColor = Color(0xff2B303A);
   static const Color grey = Color(0xff8A9199);
   static const Color white = Color(0xffffffff);
+
 }

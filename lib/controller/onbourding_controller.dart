@@ -1,40 +1,46 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../core/res/routes_manager.dart';
+import 'package:review1/model/onbourding_screen_model.dart';
 import '../core/res/const_value_manager.dart';
+import '../core/res/routes_manager.dart';
 
-class OnboardingController {
+
+class OnbourdingPagesController {
   final BuildContext context;
-  final PageController pageController = PageController(); // رجعنا الـ PageController
-  int index = 0;
+
+  final PageController pageController = PageController();
 
   late StreamController<int> _streamControllerNextPage;
   late Sink<int> sinkNextPage;
   late Stream<int> streamNextPage;
 
-  OnboardingController({required this.context});
+  late OnbourdingScreenModel onbourdingScreenModel;
+
+  int index = 0;
+
+  OnbourdingPagesController({required this.context}) {
+    onbourdingScreenModel = ConstValueManager.listPageModel[index];
+  }
+
+  void nextPage() {
+    if (index < ConstValueManager.listPageModel.length - 1) {
+      index++;
+      pageController.jumpToPage(index);
+      sinkNextPage.add(index);
+      onbourdingScreenModel = ConstValueManager.listPageModel[index];
+    } else {
+      Navigator.pushNamed(context, RoutesNames.loginScreen);
+    }
+  }
+
+  void skipPage() {
+    Navigator.pushNamed(context, RoutesNames.loginScreen);
+  }
 
   void initStream() {
     _streamControllerNextPage = StreamController<int>.broadcast();
     sinkNextPage = _streamControllerNextPage.sink;
     streamNextPage = _streamControllerNextPage.stream;
-  }
-  void nextPage(BuildContext context) {
-    if (index < ConstValueManager.listHomePageModel.length - 1) {
-      index++;
-      pageController.animateToPage(
-        index,
-        duration: const Duration(milliseconds: 400),
-        curve: Curves.easeInOut,
-      );
-      sinkNextPage.add(index);
-    } else {
-      skipPage();
-    }
-  }
-
-  void skipPage() {
-    Navigator.pushReplacementNamed(context, RoutesName.login.routeName);
   }
 
   void disposeStream() {

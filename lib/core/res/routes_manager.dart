@@ -1,30 +1,39 @@
 import 'package:flutter/material.dart';
-import 'package:review1/view/unknown/unknown_route.dart';
-import '../../view/login/screen/login_screen.dart';
-import '../../view/on_boarding/screen/onboarding_page_screen.dart‎.dart';
+import 'package:review1/view/login/screen/login_screen.dart';
+import 'package:review1/view/splash/screen/splash_screen.dart';
+import 'package:review1/view/unknown/unknown_routes.dart';
+import '../../view/on_boarding/screen/onbourding_screen.dart';
 
-class RoutesManager {
-  RoutesManager._();
+class RouteManager {
+  RouteManager._();
 
-  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+  static Route<dynamic>? onGenerateRoute(RouteSettings settings) {
     Widget page;
 
-    if (settings.name == RoutesName.onbourding.routeName) {
-      page = const OnbourdingScreen();
+    switch (settings.name) {
+      case RoutesNames.splashScreen:
+        page = const SplashScreen();
+        break;
+      case RoutesNames.onbourdingScreen:
+        page = const OnbourdingScreen();
+        break;
+      case RoutesNames.loginScreen:
+        page = const LoginScreen();
+        break;
+
+      default:
+        page = const UnknownRoute();
     }
-    else if (settings.name == RoutesName.login.routeName) {
-      page = const LoginScreen();
-    }
-    else {
-      page = const UnknownRoute();
-    }
-    return MaterialPageRoute(builder: (context) => page, settings: settings,);
+
+    return MaterialPageRoute(builder: (context) => page, settings: settings,
+    );
   }
 }
-enum RoutesName {
-  onbourding("/"),
-  login("/login");
 
-  final String routeName;
-  const RoutesName(this.routeName);
+class RoutesNames {
+  RoutesNames._();
+
+  static const String splashScreen = "/";
+  static const String onbourdingScreen = "/onbourding";
+  static const String loginScreen = "/login";
 }
